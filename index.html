@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cervecería Amador | Cerveza Artesanal & Experiencias (+18)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --verde-oscuro: #1B4332;
+      --verde-medio: #2D6A4F;
+      --verde-acento: #40916C;
+      --verde-claro: #D8F3DC;
+      --fondo-crema: #F6FFF8;
+      --texto-oscuro: #0F241B;
+      --texto-suave: #3E5C4E;
+      --blanco: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background-color: var(--fondo-crema);
+      color: var(--texto-oscuro);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .brand {
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    /* Barra de navegación */
+    header {
+      background-color: var(--verde-oscuro);
+      color: var(--blanco);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--blanco);
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: #95D5B2;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    nav a {
+      color: #E8F5E9;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: #95D5B2;
+    }
+
+    .btn-nav {
+      background-color: var(--verde-acento);
+      color: var(--blanco) !important;
+      padding: 8px 16px;
+      border-radius: 6px;
+    }
+
+    .btn-nav:hover {
+      background-color: #52B788;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, rgba(27, 67, 50, 0.94), rgba(45, 106, 79, 0.88)),
+                  url('https://images.unsplash.com/photo-1535958636474-b021ee887b13?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: var(--blanco);
+      padding: 90px 24px;
+      text-align: center;
+    }
+
+    .hero-content {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .badge-18 {
+      display: inline-block;
+      background-color: rgba(216, 243, 220, 0.18);
+      border: 1px solid #95D5B2;
+      color: #D8F3DC;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      letter-spacing: 0.5px;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: #E8F5E9;
+      margin-bottom: 32px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background-color: #52B788;
+      color: var(--verde-oscuro);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: transform 0.2s, background-color 0.2s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background-color: #74C69D;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--blanco);
+      border: 2px solid var(--blanco);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      padding: 12px 26px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background-color 0.2s, color 0.2s;
+      display: inline-block;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--blanco);
+      color: var(--verde-oscuro);
+    }
+
+    /* Contenedores generales */
+    section {
+      padding: 70px 24px;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-title h2 {
+      font-size: 2.1rem;
+      color: var(--verde-oscuro);
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: var(--texto-suave);
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* Tarjetas de Cervezas */
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background-color: var(--blanco);
+      border: 1px solid #C7E8D1;
+      border-top: 5px solid var(--verde-medio);
+      border-radius: 12px;
+      padding: 26px;
+      box-shadow: 0 4px 14px rgba(27, 67, 50, 0.06);
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card-tag {
+      display: inline-block;
+      background-color: var(--verde-claro);
+      color: var(--verde-oscuro);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      color: var(--verde-oscuro);
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: var(--texto-suave);
+    }
+
+    /* Promociones y Experiencia */
+    .promo-section {
+      background-color: var(--verde-claro);
+    }
+
+    .promo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    .promo-box {
+      background-color: var(--blanco);
+      border-radius: 14px;
+      padding: 32px;
+      border-left: 6px solid var(--verde-oscuro);
+      box-shadow: 0 6px 18px rgba(27, 67, 50, 0.08);
+    }
+
+    .promo-box h3 {
+      color: var(--verde-oscuro);
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+    }
+
+    .promo-box ul {
+      margin: 16px 0 22px 20px;
+      color: var(--texto-suave);
+    }
+
+    .promo-box li {
+      margin-bottom: 8px;
+    }
+
+    /* Sección del Chatbot Integrado */
+    .chat-section {
+      background: linear-gradient(180deg, var(--fondo-crema) 0%, #E6F6EC 100%);
+    }
+
+    .chat-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 36px;
+      align-items: center;
+      background-color: var(--blanco);
+      border: 2px solid var(--verde-medio);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 10px 30px rgba(27, 67, 50, 0.12);
+    }
+
+    .chat-info h2 {
+      color: var(--verde-oscuro);
+      font-size: 1.9rem;
+      margin-bottom: 14px;
+    }
+
+    .chat-info p {
+      color: var(--texto-suave);
+      margin-bottom: 18px;
+    }
+
+    .chat-steps {
+      list-style: none;
+      margin-bottom: 24px;
+    }
+
+    .chat-steps li {
+      padding: 8px 0;
+      font-weight: 600;
+      color: var(--verde-oscuro);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chat-frame-container {
+      width: 100%;
+      height: 540px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid #B7E4C7;
+      background-color: #F6FFF8;
+      box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .chat-frame-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--verde-oscuro);
+      color: #B7E4C7;
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 0.9rem;
+    }
+
+    footer strong {
+      color: var(--blanco);
+    }
+
+    @media (max-width: 860px) {
+      .hero h1 {
+        font-size: 2.1rem;
+      }
+      .chat-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .chat-frame-container {
+        height: 480px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navegación -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">🌿 CERVECERÍA <span>AMADOR</span></a>
+      <nav>
+        <ul>
+          <li><a href="#cervezas">Nuestras Cervezas</a></li>
+          <li><a href="#promociones">Promos & Experiencia</a></li>
+          <li><a href="#asistente" class="btn-nav">Pedir Promo (+18)</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Principal -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="badge-18">🍺 VENTA Y DEGUSTACIÓN EXCLUSIVA PARA MAYORES DE 18 AÑOS</span>
+      <h1>El auténtico sabor artesanal nacido en verde</h1>
+      <p>Elaboramos lotes frescos con lúpulos seleccionados y maltas nobles. Viví la Experiencia Amador en fábrica o recibí nuestras promociones exclusivas directo en tu correo.</p>
+      <div class="hero-buttons">
+        <a href="#asistente" class="btn-primary">Recibir Promoción por Mail</a>
+        <a href="#cervezas" class="btn-secondary">Conocer Estilos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Estilos de Cerveza -->
+  <section id="cervezas">
+    <div class="container">
+      <div class="section-title">
+        <h2>Nuestras Canillas Artesanales</h2>
+        <p>Recetas propias equilibradas, frescas y sin filtrar, servidas directo desde nuestra sala de maduración.</p>
+      </div>
+      <div class="grid-cards">
+        <div class="card">
+          <span class="card-tag">IPA • 6.2% ABV • 55 IBU</span>
+          <h3>Amador Bosque IPA</h3>
+          <p>Intensa y aromática, con notas cítricas y resinosas de lúpulos frescos y un amargor limpio y persistente.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">GOLDEN ALE • 4.8% ABV • 18 IBU</span>
+          <h3>Amador Rubia Nativa</h3>
+          <p>Ligera, dorada y refrescante. Ideal para empezar la noche con sutiles notas a pan recién horneado y miel.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">IRISH RED • 5.3% ABV • 24 IBU</span>
+          <h3>Amador Roja del Monte</h3>
+          <p>Cuerpo medio, color cobrizo profundo y final tostado con notas suaves a caramelo y frutos secos.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">STOUT • 5.8% ABV • 32 IBU</span>
+          <h3>Amador Negra Nocturna</h3>
+          <p>Cremosa y envolvente, elaborada con maltas oscuras que aportan aroma a café espresso y cacao amargo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Promociones y Experiencia -->
+  <section id="promociones" class="promo-section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Promociones y Experiencia Amador</h2>
+        <p>Solicitá tu cupón digital a través de nuestro asistente virtual y recibilo al instante en tu casilla.</p>
+      </div>
+      <div class="promo-grid">
+        <div class="promo-box">
+          <h3>🍺 Promo Pintas 2x1</h3>
+          <p>Disfrutá con amigos en nuestro taproom presentando tu código promocional recibido por email.</p>
+          <ul>
+            <li>2x1 en pintas seleccionadas de martes a jueves.</li>
+            <li>Válido presentando el promomail oficial de Cervecería Amador.</li>
+            <li>Sujeto a verificación de mayoría de edad (+18).</li>
+          </ul>
+          <a href="#asistente" class="btn-primary">Solicitar Cupón 2x1</a>
+        </div>
+
+        <div class="promo-box">
+          <h3>🌿 Experiencia Amador en Fábrica</h3>
+          <p>Sumergite en el proceso artesanal de elaboración junto a nuestros maestros cerveceros.</p>
+          <ul>
+            <li>Recorrido guiado por la planta de cocción y fermentación.</li>
+            <li>Cata dirigida de 4 estilos artesanales + tabla de maridaje.</li>
+            <li><strong>20% OFF</strong> reservando mediante nuestro asistente virtual.</li>
+          </ul>
+          <a href="#asistente" class="btn-primary">Consultar Experiencia</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección del Chatbot de n8n -->
+  <section id="asistente" class="chat-section">
+    <div class="container">
+      <div class="chat-wrapper">
+        <div class="chat-info">
+          <span class="card-tag">ASISTENTE VIRTUAL • RESPUESTA INMEDIATA</span>
+          <h2>Charlá con Amador y recibí tu promo</h2>
+          <p>Nuestro asistente automatizado verifica tu edad (+18), registra tu consulta y te envía al instante el <strong>Promomail oficial</strong> con el código de beneficio.</p>
+          <ul class="chat-steps">
+            <li>✅ 1. Confirmá que tenés 18 años o más.</li>
+            <li>✅ 2. Indicá tu nombre, correo, teléfono e interés.</li>
+            <li>✅ 3. Recibí tu cupón en tu bandeja de entrada.</li>
+          </ul>
+          <a href="https://sebapepe.app.n8n.cloud/assistant/ae7acb8b-4e74-4f83-87be-29ac1ba67344" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="border-color: var(--verde-oscuro); color: var(--verde-oscuro);">
+            Abrir chat en pantalla completa ↗
+          </a>
+        </div>
+
+        <div class="chat-frame-container">
+          <iframe
+            src="https://sebapepe.app.n8n.cloud/assistant/ae7acb8b-4e74-4f83-87be-29ac1ba67344"
+            title="Asistente Virtual Cervecería Amador"
+            allow="clipboard-write"
+            loading="lazy">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pie de página -->
+  <footer>
+    <p><strong>CERVECERÍA AMADOR</strong> • Identidad Artesanal en Verde</p>
+    <p style="margin-top: 6px;">Beber con moderación. Prohibida la venta y el consumo a menores de 18 años.</p>
+  </footer>
+
+</body>
+</html>
